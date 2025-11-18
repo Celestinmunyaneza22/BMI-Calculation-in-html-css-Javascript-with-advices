@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Calculate Your Body Mass Index Online</title>
+    <meta name="description" content="Easily calculate your Body Mass Index (BMI) online. Enter your weight and height to find out if you are underweight, normal, overweight, or obese.">
+    <meta name="keywords" content="BMI Calculator, Body Mass Index, Weight Calculator, Health Calculator, Online BMI">
+    <meta name="author" content="Your Name">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="BMI Calculator - Calculate Your BMI Online">
+    <meta property="og:description" content="Quickly calculate your BMI to see if your weight is healthy.">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Basic CSS Styling -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffffdd;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #333;
+        }
+            .advice-box {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: left;
+        font-size: 15px;
+        line-height: 1.6;
+        color: #fff;
+    }
+    .underweight { background: #007bff; }
+    .normal      { background: #28a745; }
+    .overweight  { background: #ffc107; color: #333; }
+    .obese       { background: #dc3545; }
+
+    .advice-title {
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BMI Calculator",
+  "url": "https://yourwebsite.com/bmi-calculator",
+  "description": "Easily calculate your Body Mass Index (BMI) online. Enter your weight and height to determine your BMI category.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "creator": {
+    "@type": "Person",
+    "name": "Celestin MUNYANEZA"
+  },
+  "featureList": [
+    "BMI calculation",
+    "Weight input",
+    "Height input",
+    "BMI category result"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "potentialAction": {
+    "@type": "CalculateAction",
+    "name": "Calculate BMI",
+    "description": "Calculates Body Mass Index based on weight and height.",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://yourwebsite.com/bmi-calculator"
+    },
+    "result": {
+      "@type": "QuantitativeValue",
+      "name": "BMI Result",
+      "unitText": "BMI"
+    }
+  }
+}
+</script>
+</head>
+<body>
+    <div class="container">
+        <h2>BMI Calculator</h2>
+        <label for="weight">Weight (kg): </label>
+        <input id="weight" type="number" placeholder="e.g., 70">
+        
+        <label for="height">Height (m): </label>
+        <input id="height" type="number" step="0.01" placeholder="e.g., 1.75">
+        
+        <button onclick="calcBMI()">Calculate BMI</button>
+        <p id="result"></p>
+    </div>
+
+    <!-- BMI Script -->
+<script>
+    function calcBMI() {
+        let w = parseFloat(document.getElementById("weight").value);
+        let h = parseFloat(document.getElementById("height").value);
+        let result = document.getElementById("result");
+
+        if (!w || !h) {
+            result.innerHTML = "<span style='color:red;'>Please enter valid values!</span>";
+            return;
+        }
+
+        let bmi = (w / (h * h)).toFixed(2);
+        let status =
+            bmi < 18.5 ? "Underweight" :
+            bmi < 25 ? "Normal" :
+            bmi < 30 ? "Overweight" :
+            "Obese";
+
+        let adviceHTML = getAdviceHTML(status);
+
+        result.innerHTML = `
+            <strong>BMI: ${bmi}</strong> (${status})<br><br>
+            ${adviceHTML}
+        `;
+    }
+
+    function getAdviceHTML(status) {
+        let icon, boxClass, advice;
+
+        switch (status) {
+            case "Underweight":
+                icon = "🍽️";
+                boxClass = "underweight";
+                advice = `
+                    • Increase calorie intake with nutrient-dense foods (nuts, seeds, avocados).<br>
+                    • Add lean proteins (eggs, beans, fish, chicken).<br>
+                    • Add healthy snacks between meals (yogurt, smoothies, nuts).<br>
+                    • Try gentle strength training to gain muscle mass.
+                `;
+                break;
+
+            case "Normal":
+                icon = "🌿";
+                boxClass = "normal";
+                advice = `
+                    • Continue a balanced diet with vegetables, fruits, whole grains.<br>
+                    • Keep an active routine: at least 150 minutes/week of moderate exercise.<br>
+                    • Include both cardio and light strength training.<br>
+                    • Stay hydrated and maintain consistent sleep.
+                `;
+                break;
+
+            case "Overweight":
+                icon = "⚡";
+                boxClass = "overweight";
+                advice = `
+                    • Choose lean proteins, vegetables, and reduced-sugar meals.<br>
+                    • Increase movement: brisk walking, cycling, or light jogging.<br>
+                    • Try mindful eating and portion control.<br>
+                    • Add strength training 2–3 times/week to boost metabolism.
+                `;
+                break;
+
+            case "Obese":
+                icon = "💪";
+                boxClass = "obese";
+                advice = `
+                    • Focus on vegetables, lean protein, and whole grains.<br>
+                    • Limit sugary drinks and highly processed foods.<br>
+                    • Start with low-impact exercises (walking, swimming).<br>
+                    • Increase activity gradually (5–10 min more per week).<br>
+                    • Consider professional health guidance for personalized support.
+                `;
+                break;
+        }
+
+        return `
+            <div class="advice-box ${boxClass}">
+                <div class="advice-title">${icon} Advice for ${status}</div>
+                ${advice}
+            </div>
+        `;
+    }
+</script>
+</body>
+</html>
